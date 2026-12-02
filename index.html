@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Norja Games · Let's play</title>
+<meta name="description" content="Norja Games is a game studio built by AAA veterans, making original, playful worlds. Latest: POSERS, coming to Fortnite 17 Dec.">
+<meta property="og:title" content="Norja Games · Let's play">
+<meta property="og:description" content="A game studio built by AAA veterans. Latest: POSERS, coming to Fortnite 17 Dec.">
+<meta property="og:image" content="https://www.norjagames.com/img/og.jpg">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Fredoka:wght@700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+h1,h2,h3{font-weight:800;letter-spacing:-.035em}
+.game-font{font-family:Fredoka,system-ui,sans-serif!important;letter-spacing:0!important;font-weight:700!important}
+/* ===== latest-release hero ===== */
+.latest{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;padding:130px 0 90px;isolation:isolate}
+.latest .bg{position:absolute;inset:0;z-index:-2;background:radial-gradient(900px 600px at 75% 40%,#3a2350 0%,transparent 70%),radial-gradient(700px 500px at 10% 90%,#40210f 0%,transparent 70%),#0f0d12}
+.latest video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.latest .veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,10,14,.92) 0%,rgba(12,10,14,.55) 45%,transparent 75%),linear-gradient(transparent 60%,rgba(18,18,18,1))}
+.trio{position:absolute;right:max(16px,4vw);bottom:0;height:min(78vh,720px);display:flex;align-items:flex-end;z-index:-1}
+.trio img{height:100%;width:auto;margin:0 -3vw;filter:drop-shadow(0 30px 30px rgba(0,0,0,.6));animation:bob 3.4s ease-in-out infinite;transform-origin:bottom}
+.trio img:nth-child(1){height:82%;animation-delay:-.6s}
+.trio img:nth-child(2){animation-delay:-1.4s;position:relative;z-index:1}
+.trio img:nth-child(3){height:86%;animation-delay:-2.2s}
+.trio img:hover{animation-play-state:paused;filter:drop-shadow(0 30px 30px rgba(0,0,0,.6)) brightness(1.15)}
+.latest .wrap{position:relative;z-index:1}
+.latest .shapes{opacity:.6}
+.latest .copy{position:relative;max-width:620px}
+.latest h1{font-size:clamp(76px,13vw,170px);line-height:.85;color:var(--cream)}
+.latest h1 .bouncy span:nth-child(odd){color:var(--tomato)}
+.latest .tag{font:600 clamp(20px,2.4vw,28px) var(--display);margin:18px 0 22px;color:var(--cream)}
+.latest .when{color:var(--mute);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.latest .when b{color:var(--gold)}
+.latest .cta{margin-top:26px}
+@media(max-width:860px){.trio{opacity:.35;right:-60px}.latest .veil{background:linear-gradient(transparent 0%,rgba(12,10,14,.75) 40%,rgba(18,18,18,1))}}
+
+/* ===== games ===== */
+.lp{font-size:clamp(64px,12vw,160px);line-height:.85}
+.lp .w2{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px;margin-top:52px;perspective:1100px}
+.card{position:relative;border-radius:var(--r);overflow:hidden;background:var(--bg,var(--ink2));min-height:460px;padding:26px;display:flex;flex-direction:column;justify-content:flex-end;transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s;box-shadow:0 0 0 1px var(--ink3);cursor:pointer}
+.card:hover{box-shadow:0 30px 60px -20px rgba(0,0,0,.7),0 0 0 2px var(--c,var(--gold))}
+.card .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card:hover .cover{transform:scale(1.07)}
+.card .art{position:absolute;inset:18px 0 42% 0;display:flex;align-items:flex-end;justify-content:center;transform:translateZ(30px)}
+.card .art img{height:100%;width:auto;margin:0 -18px;transition:transform .5s cubic-bezier(.3,1.8,.5,1);filter:drop-shadow(0 14px 12px rgba(0,0,0,.5))}
+.card:hover .art img:nth-child(1){transform:rotate(-8deg) translateY(-8px)}
+.card:hover .art img:nth-child(2){transform:translateY(-22px) scale(1.05)}
+.card:hover .art img:nth-child(3){transform:rotate(8deg) translateY(-8px)}
+.card .shade{position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.88))}
+.card .body{position:relative;transform:translateZ(50px)}
+.status{display:inline-block;font:700 12px var(--display);letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px;background:var(--c,var(--gold));color:var(--ink);margin-bottom:12px}
+.card h3{font-size:38px}
+.card p{color:#ddd5c4;margin:8px 0 16px;font-size:16px}
+.card .go{font:700 16px var(--display);color:var(--c,var(--gold));display:inline-flex;gap:8px;align-items:center}
+.card .go i{transition:transform .25s;font-style:normal}
+.card:hover .go i{transform:translateX(6px)}
+.card .new{position:absolute;top:18px;right:18px;transform:translateZ(60px) rotate(8deg);background:var(--tomato);color:#fff;font:700 14px var(--display);padding:8px 14px;border-radius:999px;animation:pulse 1.6s infinite}
+.mystery{background:repeating-linear-gradient(-45deg,#1a1a1a 0 22px,#1f1f1f 22px 44px)}
+.mystery .q{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:140px;font:700 180px var(--display);color:#3a3a3a;animation:float 3.2s ease-in-out infinite;transform:translateZ(30px);transition:color .3s}
+.mystery:hover .q{color:var(--c)}
+
+/* ===== about ===== */
+.about{background:radial-gradient(900px 500px at 15% 10%,#1d2a3a 0%,transparent 60%)}
+.ab{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+.ab .lede{max-width:none}
+.ab .lede+.lede{margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+.stat{background:var(--ink2);border:1px solid var(--ink3);border-radius:22px;padding:22px 18px;transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+.stat:hover{transform:translateY(-6px) rotate(-1.5deg)}
+.stat b{display:block;font:700 46px var(--display);color:var(--gold);font-variant-numeric:tabular-nums}
+.stat span{color:var(--mute);font-size:14px;font-weight:700}
+.wall{display:grid;gap:14px}
+.studio{position:relative;border-radius:22px;padding:26px 26px 24px;background:var(--ink2);border:1px solid var(--ink3);overflow:hidden;transition:transform .35s cubic-bezier(.3,1.8,.5,1),background .3s}
+.studio::before{content:"";position:absolute;inset:0;background:var(--c);transform:translateX(-101%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.studio:hover{transform:rotate(-1.2deg) scale(1.02)}
+.studio:hover::before{transform:none}
+.studio h3,.studio p{position:relative;transition:color .3s}
+.studio h3{font-size:clamp(28px,3.4vw,40px)}
+.studio p{color:var(--mute);margin-top:6px;font-weight:700;font-size:15px}
+.studio:hover h3,.studio:hover p{color:var(--ink)}
+.credits{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.credits span{padding:10px 16px;border-radius:999px;border:2px solid var(--ink3);font:600 15px var(--display);transition:.25s cubic-bezier(.3,1.8,.5,1)}
+.credits span:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px) rotate(-2deg)}
+@media(max-width:900px){.ab{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:520px){.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav><div class="bar">
+  <a class="logo" href="#top"><img src="img/icon.png" alt="">Norja Games</a>
+  <div class="links"><a href="#games">Games</a><a href="posers/">POSERS</a><a href="#about">About</a><a href="#community">Community</a></div>
+  <a class="btn sm" href="#games">Our games</a>
+</div></nav>
+
+<!-- ===== LATEST RELEASE (swap this block when the next big thing ships) ===== -->
+<header class="latest" id="top">
+  <div class="bg"></div>
+  <div class="shapes" data-n="10"></div>
+  <!-- trailer goes here: set TRAILER below to a video file and it plays behind the hero -->
+  <div class="trio" id="trio"><img src="img/rivet.webp" alt="Rivet"><img src="img/jangles.webp" alt="Jangles"><img src="img/noelle.webp" alt="Noelle"></div>
+  <div class="veil"></div>
+  <div class="wrap">
+    <div class="copy">
+      <a class="kicker" href="posers/"><b>LATEST</b> Our newest game →</a>
+      <h1 class="game-font"><span data-t="POSERS"></span></h1>
+      <p class="tag">Hide as a toy. Make mischief. Don't get caught.</p>
+      <div class="when">A Christmas Eve hide-and-seek in Fortnite · opens <b>Thu 17 Dec</b></div>
+      <div class="countdown" data-live="1"></div>
+      <div class="cta">
+        <a class="btn red" href="posers/">Explore POSERS →</a>
+        <a class="btn ghost" id="trailerBtn" href="#" aria-disabled="true">▶ Trailer soon</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee"><div class="track" data-words="LET'S PLAY|POSERS|CRITTER WILD|WORDFORGED|NEW WORLDS|MADE BY NORJA"></div></div>
+<div class="marquee b"><div class="track" data-words="AAA VETERANS|INDIE ENERGY|PLAY TOGETHER|MORE COMING|LET'S PLAY"></div></div>
+
+<section id="games">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Our games</div>
+      <h2 class="lp"><span class="w1" data-t="LET'S "></span><span class="w2" data-t="PLAY"></span></h2>
+      <p class="lede">Everything we're building, in one place. Hover around. This shelf keeps growing.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap ab">
+    <div class="rv">
+      <div class="eyebrow">Who we are</div>
+      <h2>AAA veterans.<br>Indie energy.</h2>
+      <p class="lede">Norja Games is a small studio of developers who spent years making big games at studios like Relic Entertainment, Sumo Digital and Pixelmatic, on games like Company of Heroes, Dawn of War, Space Marine, Age of Empires IV and Infinite Fleet.</p>
+      <p class="lede">Now we make our own: original worlds, built fast, polished like the big ones and a lot sillier. Every project starts with one question: would we play this all night?</p>
+      <div class="stats" id="stats"></div>
+      <div class="credits" id="credits"></div>
+    </div>
+    <div class="wall rv" id="wall"></div>
+  </div>
+</section>
+
+<section id="community" style="padding-top:20px">
+  <div class="wrap">
+    <div class="join rv">
+      <div class="blob" style="width:220px;height:220px;background:var(--gold);left:-60px;top:-60px"></div>
+      <div class="blob" style="width:160px;height:160px;background:var(--pink);right:-40px;bottom:-30px;animation-delay:-2s"></div>
+      <div class="blob" style="width:90px;height:90px;background:var(--mint);right:18%;top:12%;animation-delay:-4s"></div>
+      <h2>Come hang out.</h2>
+      <p>Playtests, sneak peeks, and the people who make the games. The Discord is where everything happens first.</p>
+      <a class="btn" href="https://discord.gg/wHH8Hp2PNF" target="_blank" rel="noopener">Join the Discord</a>
+      <div class="socials">
+        <a href="https://www.youtube.com/@NorjaGames" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@norjagames" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.instagram.com/norjagames" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://x.com/norjagames" target="_blank" rel="noopener">X</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <div class="row"><a class="logo" href="#top"><img src="img/icon.png" alt="">Norja Games</a><span>Let's play.</span><span>© 2026 Norja Games</span></div>
+  <div class="tm">Fortnite is a trademark of Epic Games, Inc. Norja Games is an independent studio, not affiliated with or endorsed by Epic Games. Studio and game names belong to their owners and are listed only to describe our team's past work.</div>
+</div></footer>
+
+<script src="site.js"></script>
+<script>
+/* ===== EDIT HERE ===== */
+const TRAILER = "";   // e.g. "video/posers-trailer.mp4" — when set, it plays behind the hero and the Trailer button opens it
+
+const GAMES = [   // add a game = add one object. Order = order on the page.
+  { name:"POSERS", status:"Fortnite · 17 Dec", color:"#ff5a4e", bg:"linear-gradient(160deg,#3a2350,#1c1428)", isNew:true, font:"game-font",
+    blurb:"A Christmas Eve hide-and-seek. Shrink to toy size, make mischief, and freeze when the kids look.",
+    art:["img/jangles.webp","img/rivet.webp","img/noelle.webp"], link:"posers/", linkText:"Explore POSERS" },
+  { name:"Critter Wild", status:"In development · Fortnite", color:"#47d7a0", cover:"img/critterwild.webp",
+    blurb:"Roam the wilds, battle critters, capture them and raise your own crew back at the stables.", soon:true, linkText:"Follow development" },
+  { name:"Wordforged", status:"Epic AI MegaJam 2026", color:"#f2b33d", cover:"img/wordforged.webp",
+    blurb:"A survivors game where you have no weapon. Talk the game master into one, out loud. Built in 4 days.", soon:true, linkText:"Follow development" },
+  { mystery:true, name:"Next game", status:"In the workshop", color:"#8b6cff",
+    blurb:"Something new is on the workbench. Join the Discord to see it first.", link:"https://discord.gg/wHH8Hp2PNF", linkText:"Get a sneak peek" },
+];
+
+const STATS = [   // fill in the real numbers; "?" shows until then
+  { n:20, suffix:"+", label:"years making games" },
+  { n:40, suffix:"+", label:"person teams led" },
+  { n:3,    suffix:"",  label:"games in the works" },
+];
+const STUDIOS = [  // past studios of the team
+  { name:"Relic Entertainment", note:"Company of Heroes · Dawn of War · Space Marine · Age of Empires IV", c:"#f2b33d" },
+  { name:"Sumo Digital", note:"Design direction & new IP", c:"#ff5a4e" },
+  { name:"Pixelmatic", note:"Infinite Fleet", c:"#4fb3ff" },
+];
+const CREDITS = ["Company of Heroes","Company of Heroes 2","Dawn of War","Warhammer 40,000: Space Marine","Age of Empires IV","Infinite Fleet"];
+
+/* ===== render ===== */
+if (TRAILER) {
+  const v = document.createElement('video'); Object.assign(v,{src:TRAILER,autoplay:true,muted:true,loop:true,playsInline:true});
+  $('.latest .bg').after(v); $('#trio').remove();
+  const b = $('#trailerBtn'); b.textContent = '▶ Watch trailer'; b.removeAttribute('aria-disabled'); b.href = TRAILER; b.target = '_blank';
+} else $('#trailerBtn').addEventListener('click', e => { e.preventDefault(); toast('Trailer drops soon. Stay tuned! 🎬'); });
+
+const grid = $('#grid');
+GAMES.forEach(g => {
+  const a = document.createElement('a'); a.className = 'card tilt rv' + (g.mystery ? ' mystery' : '');
+  a.style.setProperty('--c', g.color); if (g.bg) a.style.setProperty('--bg', g.bg);
+  if (g.link) { a.href = g.link; if (g.link.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; } }
+  else { a.href = '#community'; a.addEventListener('click', () => toast(`${g.name}: page coming soon. Follow along on Discord!`)); }
+  a.innerHTML = (g.mystery ? `<div class="q">?</div>` :
+      g.cover ? `<img class="cover" src="${g.cover}" alt=""><div class="shade"></div>` :
+      `<div class="art">${g.art.map(s => `<img src="${s}" alt="">`).join('')}</div><div class="shade"></div>`) +
+    (g.isNew ? `<span class="new">NEW!</span>` : '') +
+    `<div class="body"><span class="status">${g.status}</span><h3 class="${g.font||''}">${g.name}</h3><p>${g.blurb}</p><span class="go">${g.linkText} <i>→</i></span></div>`;
+  grid.appendChild(a); tilt(a);
+});
+
+$('#stats').innerHTML = STATS.map(s => `<div class="stat"><b data-n="${s.n ?? ''}" data-s="${s.suffix}">${s.n == null ? '?' : 0}</b><span>${s.label}</span></div>`).join('');
+$('#wall').innerHTML = STUDIOS.map(s => `<div class="studio" style="--c:${s.c}"><h3>${s.name}</h3>${s.note ? `<p>${s.note}</p>` : ""}</div>`).join('');
+$('#credits').innerHTML = CREDITS.map(c => `<span>${c}</span>`).join('');
+// count-up when visible
+new IntersectionObserver((es, o) => es.forEach(e => { if (!e.isIntersecting) return; o.disconnect();
+  document.querySelectorAll('#stats b[data-n]').forEach(b => { const n = +b.dataset.n; if (!b.dataset.n) return; const t0 = performance.now();
+    (function f(t){ const p = Math.min(1,(t-t0)/1200); b.textContent = Math.round(n*(1-Math.pow(1-p,3))) + (p===1?b.dataset.s:''); if (p<1) requestAnimationFrame(f); })(t0); });
+}), {threshold:.4}).observe($('#stats'));
+reveal();
+</script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POSERS · Norja Games</title>
+<meta name="description" content="POSERS: a Christmas Eve hide-and-seek in Fortnite. Shrink to toy size, make mischief, and freeze when the kids look. Opens 17 Dec.">
+<meta property="og:title" content="POSERS · Norja Games">
+<meta property="og:description" content="Hide as a toy. Make mischief. Don't get caught. In Fortnite from 17 Dec.">
+<meta property="og:image" content="https://www.norjagames.com/img/og.jpg">
+<link rel="icon" href="../img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Sora:wght@600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+:root{--display:"Fredoka",system-ui,sans-serif}
+body{background:#100d14}
+.logo{font-family:Sora,system-ui,sans-serif}
+.ph{position:relative;min-height:92svh;display:grid;place-items:center;text-align:center;padding:130px 0 70px;overflow:hidden;background:radial-gradient(900px 600px at 50% 30%,#3a2350 0%,transparent 70%)}
+.ph h1{font-size:clamp(84px,17vw,230px);line-height:.85}
+.ph h1 .bouncy span:nth-child(odd){color:var(--tomato)}
+.ph .tag{font:600 clamp(22px,2.8vw,32px) var(--display);margin:18px 0 26px}
+.ph .countdown{justify-content:center}
+.ph .cta{justify-content:center;margin-top:28px}
+.back{display:inline-block;margin-bottom:20px;color:var(--mute);font-weight:700;font-size:14px}
+.back:hover{color:var(--gold)}
+.code{display:inline-flex;align-items:center;gap:14px;margin-top:22px;padding:12px 20px;border-radius:999px;background:repeating-linear-gradient(135deg,#1c1c1c 0 14px,#222 14px 28px);border:2px dashed var(--ink3);font:600 16px var(--display)}
+.code span{color:var(--gold);filter:blur(5px);user-select:none}
+
+/* stage */
+.stage{position:relative;height:min(640px,78vh);min-height:460px;border-radius:var(--r);overflow:hidden;background:radial-gradient(ellipse at 50% 100%,#3b2a1c 0%,#1a1410 55%,#0d0b0a 100%);cursor:none;touch-action:pan-y;isolation:isolate;margin-top:40px}
+.stage::before{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(#2b1d12,#1a110a);border-top:3px solid #4a3220}
+.toy{position:absolute;bottom:9%;height:68%;transform-origin:50% 100%}
+.toy img{height:100%;width:auto;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 18px 14px rgba(0,0,0,.55))}
+.toy.move{animation:var(--a) var(--d,1s) ease-in-out infinite alternate}
+.toy.frozen{animation-play-state:paused}
+@keyframes boogie{0%{transform:translateX(-10px) rotate(-6deg)}100%{transform:translateX(10px) rotate(6deg) translateY(-14px)}}
+@keyframes hop{0%{transform:translateY(0) scaleY(1)}40%{transform:translateY(-38px) scaleY(1.04)}100%{transform:translateY(0) scaleY(.94)}}
+@keyframes sway{0%{transform:rotate(-9deg)}100%{transform:rotate(9deg)}}
+.dark{position:absolute;inset:0;pointer-events:none;z-index:5;background:radial-gradient(circle var(--rad,170px) at var(--x,-500px) var(--y,-500px),rgba(255,236,190,.10) 0%,rgba(255,236,190,.04) 55%,rgba(6,5,8,.86) 100%)}
+.beam{position:absolute;z-index:6;width:30px;height:30px;margin:-15px;border-radius:50%;border:2px dashed rgba(255,236,190,.5);left:var(--x);top:var(--y);pointer-events:none;animation:spin 6s linear infinite}
+.hud{position:absolute;z-index:7;left:20px;right:20px;top:18px;display:flex;justify-content:space-between;gap:10px;pointer-events:none;flex-wrap:wrap}
+.caught{position:absolute;z-index:8;left:50%;top:50%;translate:-50% -50%;font:700 clamp(38px,7vw,80px) var(--display);color:var(--gold);text-shadow:0 6px 0 #000;pointer-events:none;opacity:0;scale:.4;transition:.35s cubic-bezier(.3,1.8,.5,1);white-space:nowrap}
+.caught.on{opacity:1;scale:1}
+.stage .tip{position:absolute;bottom:3%;left:50%;translate:-50% 0;z-index:7;font:600 14px var(--display);color:var(--mute);letter-spacing:.04em;pointer-events:none;text-align:center;width:90%}
+.toy .bubble{position:absolute;left:50%;top:-6%;translate:-50% 0;background:var(--cream);color:var(--ink);font:700 14px var(--display);padding:6px 12px;border-radius:14px;white-space:nowrap;opacity:0;transition:.2s;z-index:2}
+.toy.frozen .bubble{opacity:1}
+
+/* how to play */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:44px;counter-reset:s}
+.step{position:relative;background:var(--ink2);border:1px solid var(--ink3);border-radius:24px;padding:26px 22px 24px;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+.step:hover{transform:translateY(-8px) rotate(-1.5deg)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;right:18px;width:40px;height:40px;border-radius:50%;background:var(--c);color:var(--ink);font:700 20px/40px var(--display);text-align:center}
+.step .e{font-size:40px;display:inline-block;transition:transform .4s cubic-bezier(.3,2,.5,1)}
+.step:hover .e{transform:rotate(-15deg) scale(1.25)}
+.step h3{font-size:24px;margin:12px 0 8px}
+.step p{color:var(--mute);font-size:16px}
+.night{margin-top:44px;background:var(--ink2);border:1px solid var(--ink3);border-radius:24px;padding:24px}
+.night h3{font-size:22px;margin-bottom:18px}
+.nbar{position:relative;height:16px;border-radius:999px;background:linear-gradient(90deg,#2b2350,#3a2350 60%,#ff5a4e 85%,#f2b33d)}
+.nbar .moon{position:absolute;top:50%;translate:-50% -50%;font-size:30px;left:0;animation:nightrun 14s linear infinite}
+@keyframes nightrun{to{left:100%}}
+.marks{display:grid;grid-template-columns:repeat(6,1fr);margin-top:16px;gap:8px}
+.marks div{font:600 14px var(--display);color:var(--mute);text-align:center}
+.marks b{display:block;color:var(--cream);font-size:22px}
+@media(max-width:640px){.marks{grid-template-columns:repeat(3,1fr);row-gap:14px}}
+
+/* cast */
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px;margin-top:40px}
+.flip{perspective:900px;height:360px;cursor:pointer}
+.flip .in{position:relative;height:100%;transition:transform .7s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}
+.flip:hover .in,.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:18px}
+.front{background:radial-gradient(circle at 50% 35%,var(--c) 0%,#1c1c1c 75%)}
+.front img{position:absolute;left:50%;bottom:58px;height:80%;width:auto;translate:-50% 0;filter:drop-shadow(0 12px 10px rgba(0,0,0,.5));animation:bob 3s ease-in-out infinite;animation-delay:var(--dl,0s)}
+.front h3{position:relative;font-size:28px}
+.front small{position:relative;color:var(--mute);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.back2{background:var(--c);color:var(--ink);transform:rotateY(180deg);justify-content:center;text-align:center}
+.back2 h3{font-size:30px;margin-bottom:10px}
+.back2 p{font-weight:700;font-size:16px}
+.castgroup{margin-top:64px}
+.castgroup:first-of-type{margin-top:0}
+
+/* watch */
+.watch{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.player{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;cursor:pointer;background:#000;transition:transform .4s cubic-bezier(.3,1.8,.5,1);box-shadow:0 0 0 1px var(--ink3)}
+.player:hover{transform:rotate(-1.2deg) scale(1.02)}
+.player img{width:100%;height:100%;object-fit:cover}
+.player .play{position:absolute;left:50%;top:50%;translate:-50% -50%;width:92px;height:92px;border-radius:50%;background:var(--gold);display:grid;place-items:center;animation:ring 1.8s infinite}
+.player .play::after{content:"";border-left:28px solid var(--ink);border-top:17px solid transparent;border-bottom:17px solid transparent;margin-left:8px}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(242,179,61,.6)}70%{box-shadow:0 0 0 26px rgba(242,179,61,0)}100%{box-shadow:0 0 0 0 rgba(242,179,61,0)}}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:860px){.watch{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav><div class="bar">
+  <a class="logo" href="../"><img src="../img/icon.png" alt="">Norja Games</a>
+  <div class="links"><a href="#try">Try it</a><a href="#how">How to play</a><a href="#cast">Characters</a><a href="#watch">Watch</a></div>
+  <a class="btn sm red" href="#top">Play 17 Dec</a>
+</div></nav>
+
+<header class="ph" id="top">
+  <div class="shapes" data-n="12"></div>
+  <div class="wrap" style="position:relative">
+    <a class="back" href="../">← Norja Games</a><br>
+    <div class="kicker"><b>FORTNITE</b> Christmas Eve island · opens Thu 17 Dec</div>
+    <h1><span data-t="POSERS"></span></h1>
+    <p class="tag">Hide as a toy. Make mischief. Don't get caught.</p>
+    <div class="countdown" data-live="1"></div>
+    <div class="code">Island code <span>0000-0000-0000</span> unlocks 17 Dec 🎁</div>
+    <div class="cta"><a class="btn red" href="#how">How to play</a><a class="btn ghost" href="#try">Try the flashlight ↓</a></div>
+  </div>
+</header>
+
+<div class="marquee"><div class="track" data-words="HIDE|FREEZE|MAKE MISCHIEF|DON'T GET CAUGHT|ESCAPE BEFORE MORNING|17 DEC"></div></div>
+
+<section id="try">
+  <div class="wrap">
+    <div class="rv"><div class="eyebrow">Try it right here</div><h2>When they look, you freeze.</h2>
+      <p class="lede">In the game you're the toy. Here, you're the kid. Point your flashlight: anything in the beam freezes on the spot. Click a frozen toy to catch it.</p></div>
+    <div class="stage rv" id="stage">
+      <div class="hud"><span class="pill">🔦 Move to aim the flashlight</span><span class="pill">Caught: <b id="score">0</b></span></div>
+      <div class="dark" id="dark"></div>
+      <div class="beam"></div>
+      <div class="caught" id="caught">FROZE!</div>
+      <div class="tip" id="tip">Toys move in the dark. Light them up and they freeze.</div>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="padding-top:30px">
+  <div class="wrap">
+    <div class="rv"><div class="eyebrow">How to play</div><h2>One night. One house.<br>Don't get caught.</h2>
+      <p class="lede">Grab friends, keep your own Fortnite look, and shrink to toy size in a giant 1980s house on Christmas Eve.</p></div>
+    <div class="steps">
+      <div class="step rv" style="--c:var(--gold)"><span class="e">🧸</span><h3>Shrink down</h3><p>You start as a toy in a giant house. Everything is huge, and everything is a hiding spot.</p></div>
+      <div class="step rv" style="--c:var(--mint)"><span class="e">🎯</span><h3>Make mischief</h3><p>Solve the house's puzzles and pull off mini-games to rack up Mischief points.</p></div>
+      <div class="step rv" style="--c:var(--sky)"><span class="e">🥶</span><h3>Freeze!</h3><p>The family wakes up one by one. When someone looks your way, hold still and pass for a toy.</p></div>
+      <div class="step rv" style="--c:var(--pink)"><span class="e">🐹</span><h3>Caught? Cage!</h3><p>Get caught and you're back in the hamster cage. Later in the night it locks, so friends have to bust you out.</p></div>
+      <div class="step rv" style="--c:var(--tomato)"><span class="e">🚪</span><h3>Escape</h3><p>When Mom wakes, the way out opens. Get out before morning. The morning scoreboard ranks everyone.</p></div>
+    </div>
+    <div class="night rv">
+      <h3>The night, in order</h3>
+      <div class="nbar"><span class="moon">🌙</span></div>
+      <div class="marks"><div><b>💡</b>Lights out</div><div><b>Dale</b>wakes</div><div><b>Marcy</b>wakes</div><div><b>Dad</b>wakes</div><div><b>Mom</b>opens the exits</div><div><b>☀️</b>Morning</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="cast">
+  <div class="wrap">
+    <div class="rv"><div class="eyebrow">Characters</div><h2>Who's who.</h2><p class="lede">Hover or tap a card to flip it.</p></div>
+    <div class="castgroup"><h3 class="rv" style="font-size:28px;margin-top:40px">The kids <span style="color:var(--mute);font-size:18px">· they're hunting you</span></h3>
+      <div class="cast" id="kids"></div></div>
+    <div class="castgroup"><h3 class="rv" style="font-size:28px;margin-top:60px">The POSERS <span style="color:var(--mute);font-size:18px">· stars of the animated series</span></h3>
+      <div class="cast" id="toys"></div></div>
+  </div>
+</section>
+
+<section id="watch" style="padding-top:30px">
+  <div class="wrap watch">
+    <div class="rv">
+      <div class="eyebrow">Watch the series</div>
+      <h2>The story behind the game.</h2>
+      <p class="lede">POSERS started as an animated series about toys who come alive when no one's looking. Watch it free on YouTube, then go play it.</p>
+      <div class="cta" style="margin-top:30px"><a class="btn" href="https://www.youtube.com/@NorjaGames" target="_blank" rel="noopener">YouTube channel ↗</a></div>
+    </div>
+    <div class="player rv" id="player" role="button" aria-label="Play the POSERS Halloween film"><img src="../img/halloween.webp" alt="POSERS Halloween special"><div class="play"></div></div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="join rv">
+      <div class="blob" style="width:220px;height:220px;background:var(--gold);left:-60px;top:-60px"></div>
+      <div class="blob" style="width:160px;height:160px;background:var(--pink);right:-40px;bottom:-30px;animation-delay:-2s"></div>
+      <h2>Be there on night one.</h2>
+      <p>Join the Discord for playtests, the island code the moment it's live, and people to hide with.</p>
+      <a class="btn" href="https://discord.gg/wHH8Hp2PNF" target="_blank" rel="noopener">Join the Discord</a>
+      <div class="socials"><a href="../">More from Norja Games</a><a href="https://www.youtube.com/@NorjaGames" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@norjagames" target="_blank" rel="noopener">TikTok</a></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <div class="row"><a class="logo" href="../"><img src="../img/icon.png" alt="">Norja Games</a><span>Let's play.</span><span>© 2026 Norja Games</span></div>
+  <div class="tm">Fortnite is a trademark of Epic Games, Inc. Norja Games is an independent studio, not affiliated with or endorsed by Epic Games.</div>
+</div></footer>
+
+<script src="../site.js"></script>
+<script>
+/* ===== characters (edit freely) ===== */
+const KIDS = [
+  { name:"Dale", role:"The little brother", img:"../img/dale.webp", c:"#4fb3ff", back:"Flashlight. Pajamas. Zero chill. If something moved, he saw it." },
+  { name:"Marcy", role:"The big sister", img:"../img/marcy.webp", c:"#ff6fb5", back:"Lantern in hand and smarter than Dale. She checks the high shelves." },
+];
+const TOYS = [
+  { name:"Rivet", role:"Wind-up robot", img:"../img/rivet.webp", c:"#ff5a4e", back:"Tin can on the outside, big worrier on the inside." },
+  { name:"Jangles", role:"Jester", img:"../img/jangles.webp", c:"#f2b33d", back:"Covered in bells. Freezing quietly is not his strong suit." },
+  { name:"Noelle", role:"Tree-top angel", img:"../img/noelle.webp", c:"#47d7a0", back:"Rules the top of the tree. Sees everything from up there." },
+];
+const card = (p,k) => `<div class="flip rv" style="--c:${p.c}"><div class="in">
+  <div class="face front" style="--dl:${-k*.7}s"><img src="${p.img}" alt="${p.name}"><h3>${p.name}</h3><small>${p.role}</small></div>
+  <div class="face back2"><h3>${p.name}</h3><p>${p.back}</p></div></div></div>`;
+$('#kids').innerHTML = KIDS.map(card).join(''); $('#toys').innerHTML = TOYS.map(card).join('');
+document.querySelectorAll('.flip').forEach(f => f.addEventListener('click', () => f.classList.toggle('on')));
+reveal();
+
+/* ===== flashlight freeze game ===== */
+const stage = $('#stage'), dark = $('#dark');
+const toyEls = [['../img/rivet.webp','hop',.55,'*beep*'],['../img/jangles.webp','sway',.7,'...jingle?'],['../img/noelle.webp','boogie',.5,'I am a decoration.']].map(([src,a,d,say],k) => {
+  const el = document.createElement('div'); el.className = 'toy move'; el.style.left = (8+k*31)+'%';
+  el.style.setProperty('--a',a); el.style.setProperty('--d',d+'s');
+  el.innerHTML = `<span class="bubble">${say}</span><img src="${src}" alt="">`; stage.appendChild(el); return el; });
+let lx=-999, ly=-999, score=0, lastMove=0;
+function light(x,y){ lx=x; ly=y; stage.style.setProperty('--x',x+'px'); stage.style.setProperty('--y',y+'px');
+  dark.style.setProperty('--x',x+'px'); dark.style.setProperty('--y',y+'px');
+  const sr = stage.getBoundingClientRect(), rad = Math.max(120, Math.min(200, sr.width*.18)); dark.style.setProperty('--rad',rad+'px');
+  toyEls.forEach(t => { if (t.dataset.caught) return; const r = t.getBoundingClientRect();
+    const cx = r.left+r.width/2-sr.left, top = r.top-sr.top, bot = r.bottom-sr.top;
+    const dx = Math.max(Math.abs(lx-cx)-r.width*.35,0), dy = ly<top ? top-ly : ly>bot ? ly-bot : 0;
+    t.classList.toggle('frozen', Math.hypot(dx,dy) < rad*.75); }); }
+stage.addEventListener('pointermove', e => { lastMove = Date.now(); const r = stage.getBoundingClientRect(); light(e.clientX-r.left, e.clientY-r.top); });
+stage.addEventListener('click', e => { const t = e.target.closest('.toy');
+  if (!t || !t.classList.contains('frozen') || t.dataset.caught) return;
+  t.dataset.caught = 1; $('#score').textContent = ++score;
+  const c = $('#caught'); c.textContent = ['CAUGHT YA!','GOTCHA!','INTO THE CAGE!'][score%3]; c.classList.add('on'); setTimeout(() => c.classList.remove('on'), 900);
+  burst(e.clientX, e.clientY, 26);
+  t.animate([{transform:'scale(1)'},{transform:'scale(1.15) rotate(-10deg)'},{transform:'scale(0) rotate(40deg)',opacity:0}],{duration:600,easing:'cubic-bezier(.5,-0.5,.5,1)',fill:'forwards'});
+  if (score % toyEls.length === 0) { $('#tip').textContent = 'You caught them all... but toys always find a way out.';
+    setTimeout(() => { toyEls.forEach(x => { delete x.dataset.caught; x.getAnimations().forEach(a => { if (a.effect && a.effect.getKeyframes().length === 3) a.cancel(); }); }); $('#tip').textContent = 'Toys move in the dark. Light them up and they freeze.'; }, 1800); } });
+(function sweep(){ if (Date.now()-lastMove > 2500) { const r = stage.getBoundingClientRect(), t = Date.now()/1400; light(r.width*(.5+.42*Math.sin(t)), r.height*(.45+.12*Math.sin(t*1.7))); }
+  requestAnimationFrame(sweep); })();
+
+/* lazy YouTube */
+$('#player').addEventListener('click', function(){ if (this.querySelector('iframe')) return;
+  this.insertAdjacentHTML('beforeend','<iframe src="https://www.youtube-nocookie.com/embed/vjZET4KnnNg?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="POSERS Halloween film"></iframe>'); });
+</script>
+</body>
+</html>
