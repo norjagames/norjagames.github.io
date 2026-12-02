@@ -66,6 +66,9 @@ h1,h2,h3{font-weight:800;letter-spacing:-.035em}
 .mystery .q{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:140px;font:700 180px var(--display);color:#3a3a3a;animation:float 3.2s ease-in-out infinite;transform:translateZ(30px);transition:color .3s}
 .mystery:hover .q{color:var(--c)}
 
+.contact{position:relative;margin-top:26px;font-weight:700;color:#0f2a40}
+.contact a{border-bottom:2px solid currentColor}
+footer .mail:hover{color:var(--gold)}
 /* ===== about ===== */
 .about{background:radial-gradient(900px 500px at 15% 10%,#1d2a3a 0%,transparent 60%)}
 .ab{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
@@ -168,12 +171,13 @@ h1,h2,h3{font-weight:800;letter-spacing:-.035em}
         <a href="https://www.instagram.com/norjagames" target="_blank" rel="noopener">Instagram</a>
         <a href="https://x.com/norjagames" target="_blank" rel="noopener">X</a>
       </div>
+      <p class="contact">Business, press or creator collabs: <a class="mail" data-u="norjagames" data-d="gmail.com" href="#">email us</a></p>
     </div>
   </div>
 </section>
 
 <footer><div class="wrap">
-  <div class="row"><a class="logo" href="#top"><img src="img/icon.png" alt="">Norja Games</a><span>Let's play. · Vancouver, BC, Canada</span><span>© 2026 Norja Games</span></div>
+  <div class="row"><a class="logo" href="#top"><img src="img/icon.png" alt="">Norja Games</a><span>Let's play. · Vancouver, BC, Canada</span><span><a class="mail" data-u="norjagames" data-d="gmail.com" href="#">Contact</a> · © 2026 Norja Games</span></div>
   <div class="tm">Fortnite is a trademark of Epic Games, Inc. Norja Games is an independent studio, not affiliated with or endorsed by Epic Games. Studio and game names belong to their owners and are listed only to describe our team's past work.</div>
 </div></footer>
 
@@ -207,6 +211,7 @@ const STUDIOS = [  // past studios of the team
 const CREDITS = ["Company of Heroes","Company of Heroes Online","Company of Heroes 2","Dawn of War II","Warhammer 40,000: Space Marine","Age of Empires IV","Infinite Fleet"];
 
 /* ===== render ===== */
+document.querySelectorAll('a.mail').forEach(a => { const e = a.dataset.u + '@' + a.dataset.d; a.href = 'mailto:' + e; if (a.textContent === 'email us') a.textContent = e; });
 if (TRAILER) {
   const v = document.createElement('video'); Object.assign(v,{src:TRAILER,autoplay:true,muted:true,loop:true,playsInline:true});
   $('.latest .bg').after(v); $('#trio').remove();
