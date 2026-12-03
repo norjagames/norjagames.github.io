@@ -211,7 +211,7 @@ const STUDIOS = [  // past studios of the team
 const CREDITS = ["Company of Heroes","Company of Heroes Online","Company of Heroes 2","Dawn of War II","Warhammer 40,000: Space Marine","Age of Empires IV","Infinite Fleet"];
 
 /* ===== render ===== */
-document.querySelectorAll('a.mail').forEach(a => { const e = a.dataset.u + '@' + a.dataset.d; a.href = 'mailto:' + e; if (a.textContent === 'email us') a.textContent = e; });
+document.querySelectorAll('a.mail').forEach(a => { const e = a.dataset.u + '@' + a.dataset.d; a.href = 'mailto:' + e; if (a.textContent !== e) a.textContent = e; });
 if (TRAILER) {
   const v = document.createElement('video'); Object.assign(v,{src:TRAILER,autoplay:true,muted:true,loop:true,playsInline:true});
   $('.latest .bg').after(v); $('#trio').remove();
