@@ -104,13 +104,18 @@ body{background:#100d14}
 @keyframes ring{0%{box-shadow:0 0 0 0 rgba(242,179,61,.6)}70%{box-shadow:0 0 0 26px rgba(242,179,61,0)}100%{box-shadow:0 0 0 0 rgba(242,179,61,0)}}
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media(max-width:860px){.watch{grid-template-columns:1fr}}
+.ph{background:linear-gradient(rgba(15,13,18,.70),rgba(15,13,18,.93)),url(../img/posers_keyart.webp) center/cover}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.shots img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r);box-shadow:0 0 0 1px var(--ink3);display:block}
+.shots figure{margin:0}.shots figcaption{font:700 14px var(--display);color:var(--mute);margin-top:6px}
+@media(max-width:700px){.shots{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 
 <nav><div class="bar">
   <a class="logo" href="../"><img src="../img/icon.png" alt="">Norja Games</a>
-  <div class="links"><a href="#try">Try it</a><a href="#how">How to play</a><a href="#cast">Characters</a><a href="#watch">Watch</a></div>
+  <div class="links"><a href="#gameplay">Gameplay</a><a href="#try">Try it</a><a href="#how">How to play</a><a href="#cast">Characters</a><a href="#watch">Watch</a></div>
   <a class="btn sm red" href="#top">Play 17 Dec</a>
 </div></nav>
 
@@ -129,6 +134,22 @@ body{background:#100d14}
 
 <div class="marquee"><div class="track" data-words="HIDE|FREEZE|MAKE MISCHIEF|DON'T GET CAUGHT|ESCAPE BEFORE MORNING|17 DEC"></div></div>
 
+<section id="gameplay">
+  <div class="wrap">
+    <div class="rv"><div class="eyebrow">In the game</div><h2>This is POSERS.</h2>
+      <p class="lede">Real gameplay from the island. Disguise yourself as anything in the house, make mischief, and freeze when the family looks your way.</p></div>
+    <div class="player rv" id="player" data-yt="r9KKNi5FXzs"><img src="../img/posers_keyart.webp" alt="Watch the POSERS gameplay trailer"><div class="play"></div></div>
+    <div class="shots rv">
+      <figure><img src="../img/posers_shot1.webp" alt="A player disguised as a toy freezes while Marcy searches the garage" loading="lazy"><figcaption>Freeze. She's looking.</figcaption></figure>
+      <figure><img src="../img/posers_shot2.webp" alt="The toy piano puzzle" loading="lazy"><figcaption>Play the toy piano</figcaption></figure>
+      <figure><img src="../img/posers_shot3.webp" alt="Dale is awake and hunting for toys" loading="lazy"><figcaption>Dale is awake</figcaption></figure>
+      <figure><img src="../img/posers_shot4.webp" alt="Mom is awake: the exits open" loading="lazy"><figcaption>Mom wakes. Get out!</figcaption></figure>
+      <figure><img src="../img/posers_shot5.webp" alt="Escaping through the garage into the snow" loading="lazy"><figcaption>Escape into the snow</figcaption></figure>
+      <figure><img src="../img/posers_shot6.webp" alt="The You Escaped scoreboard with Mischief points" loading="lazy"><figcaption>Rack up Mischief</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section id="try">
   <div class="wrap">
     <div class="rv"><div class="eyebrow">Try it right here</div><h2>When they look, you freeze.</h2>
@@ -146,13 +167,13 @@ body{background:#100d14}
 <section id="how" style="padding-top:30px">
   <div class="wrap">
     <div class="rv"><div class="eyebrow">How to play</div><h2>One night. One house.<br>Don't get caught.</h2>
-      <p class="lede">Grab friends, keep your own Fortnite look, and shrink to toy size in a giant 1980s house on Christmas Eve.</p></div>
+      <p class="lede">Grab friends (2 to 8 players), shrink to toy size in a giant 1980s house on Christmas Eve, and use the Prop-O-Matic to disguise yourself as anything in the house.</p></div>
     <div class="steps">
       <div class="step rv" style="--c:var(--gold)"><span class="e">🧸</span><h3>Shrink down</h3><p>You start as a toy in a giant house. Everything is huge, and everything is a hiding spot.</p></div>
       <div class="step rv" style="--c:var(--mint)"><span class="e">🎯</span><h3>Make mischief</h3><p>Solve the house's puzzles and pull off mini-games to rack up Mischief points.</p></div>
-      <div class="step rv" style="--c:var(--sky)"><span class="e">🥶</span><h3>Freeze!</h3><p>The family wakes up one by one. When someone looks your way, hold still and pass for a toy.</p></div>
-      <div class="step rv" style="--c:var(--pink)"><span class="e">🐹</span><h3>Caught? Cage!</h3><p>Get caught and you're back in the hamster cage. Later in the night it locks, so friends have to bust you out.</p></div>
-      <div class="step rv" style="--c:var(--tomato)"><span class="e">🚪</span><h3>Escape</h3><p>When Mom wakes, the way out opens. Get out before morning. The morning scoreboard ranks everyone.</p></div>
+      <div class="step rv" style="--c:var(--sky)"><span class="e">🥶</span><h3>Freeze!</h3><p>The family wakes up one by one. When someone looks your way, crouch to freeze and pass for a toy.</p></div>
+      <div class="step rv" style="--c:var(--pink)"><span class="e">👀</span><h3>Caught? Watch and wait</h3><p>Get caught and you watch your teammates for 10 seconds (then 20, then 30), then you're back in the game from the spawn cage.</p></div>
+      <div class="step rv" style="--c:var(--tomato)"><span class="e">🚪</span><h3>Escape</h3><p>When Mom wakes, the exits open: the mail slot, the dog flap, the garage and the chimney. Get out before morning. The scoreboard ranks everyone by Mischief.</p></div>
     </div>
     <div class="night rv">
       <h3>The night, in order</h3>
@@ -167,8 +188,6 @@ body{background:#100d14}
     <div class="rv"><div class="eyebrow">Characters</div><h2>Who's who.</h2><p class="lede">Hover or tap a card to flip it.</p></div>
     <div class="castgroup"><h3 class="rv" style="font-size:28px;margin-top:40px">The kids <span style="color:var(--mute);font-size:18px">· they're hunting you</span></h3>
       <div class="cast" id="kids"></div></div>
-    <div class="castgroup"><h3 class="rv" style="font-size:28px;margin-top:60px">The POSERS <span style="color:var(--mute);font-size:18px">· stars of the animated series</span></h3>
-      <div class="cast" id="toys"></div></div>
   </div>
 </section>
 
@@ -220,7 +239,8 @@ const TOYS = [
 const card = (p,k) => `<div class="flip rv" style="--c:${p.c}"><div class="in">
   <div class="face front" style="--dl:${-k*.7}s"><img src="${p.img}" alt="${p.name}"><h3>${p.name}</h3><small>${p.role}</small></div>
   <div class="face back2"><h3>${p.name}</h3><p>${p.back}</p></div></div></div>`;
-$('#kids').innerHTML = KIDS.map(card).join(''); $('#toys').innerHTML = TOYS.map(card).join('');
+$('#kids').innerHTML = KIDS.map(card).join('');
+$('#player').addEventListener('click', e => { const p = e.currentTarget; if (p.querySelector('iframe')) return; p.insertAdjacentHTML('beforeend', `<iframe src="https://www.youtube-nocookie.com/embed/${p.dataset.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="POSERS gameplay trailer"></iframe>`); });
 document.querySelectorAll('.flip').forEach(f => f.addEventListener('click', () => f.classList.toggle('on')));
 reveal();
 
