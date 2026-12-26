@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>POSERS · Norja Games</title>
-<meta name="description" content="POSERS: a Christmas Eve hide-and-seek in Fortnite. Shrink to toy size, make mischief, and freeze when the kids look. Opens 17 Dec.">
+<meta name="description" content="POSERS: a Christmas Eve hide-and-seek in Fortnite. Shrink to toy size, make mischief, and freeze when the kids look. Out now, island code 9665-5986-4865.">
 <meta property="og:title" content="POSERS · Norja Games">
-<meta property="og:description" content="Hide as a toy. Make mischief. Don't get caught. In Fortnite from 17 Dec.">
+<meta property="og:description" content="Hide as a toy. Make mischief. Don't get caught. Out now in Fortnite, island code 9665-5986-4865.">
 <meta property="og:image" content="https://www.norjagames.com/img/og.jpg">
 <link rel="icon" href="../img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +26,9 @@ body{background:#100d14}
 .back{display:inline-block;margin-bottom:20px;color:var(--mute);font-weight:700;font-size:14px}
 .back:hover{color:var(--gold)}
 .code{display:inline-flex;align-items:center;gap:14px;margin-top:22px;padding:12px 20px;border-radius:999px;background:repeating-linear-gradient(135deg,#1c1c1c 0 14px,#222 14px 28px);border:2px dashed var(--ink3);font:600 16px var(--display)}
-.code span{color:var(--gold);filter:blur(5px);user-select:none}
+.code{color:var(--cream);cursor:pointer;flex-wrap:wrap;justify-content:center}
+.code span{color:var(--gold);font-size:22px;user-select:all}
+.code small{color:var(--mute)}
 
 /* stage */
 .stage{position:relative;height:min(640px,78vh);min-height:460px;border-radius:var(--r);overflow:hidden;background:radial-gradient(ellipse at 50% 100%,#3b2a1c 0%,#1a1410 55%,#0d0b0a 100%);cursor:none;touch-action:pan-y;isolation:isolate;margin-top:40px}
@@ -116,23 +118,22 @@ body{background:#100d14}
 <nav><div class="bar">
   <a class="logo" href="../"><img src="../img/icon.png" alt="">Norja Games</a>
   <div class="links"><a href="#gameplay">Gameplay</a><a href="#try">Try it</a><a href="#how">How to play</a><a href="#cast">Characters</a><a href="#watch">Watch</a></div>
-  <a class="btn sm red" href="#top">Play 17 Dec</a>
+  <a class="btn sm red" href="#top">Play now</a>
 </div></nav>
 
 <header class="ph" id="top">
   <div class="shapes" data-n="12"></div>
   <div class="wrap" style="position:relative">
     <a class="back" href="../">← Norja Games</a><br>
-    <div class="kicker"><b>FORTNITE</b> Christmas Eve island · opens Thu 17 Dec</div>
+    <div class="kicker"><b>FORTNITE</b> Christmas Eve island · out now</div>
     <h1><span data-t="POSERS"></span></h1>
     <p class="tag">Hide as a toy. Make mischief. Don't get caught.</p>
-    <div class="countdown" data-live="1"></div>
-    <div class="code">Island code <span>0000-0000-0000</span> unlocks 17 Dec 🎁</div>
+    <button class="code" id="code" type="button">Island code <span>9665-5986-4865</span> <small>tap to copy</small></button>
     <div class="cta"><a class="btn red" href="#how">How to play</a><a class="btn ghost" href="#try">Try the flashlight ↓</a></div>
   </div>
 </header>
 
-<div class="marquee"><div class="track" data-words="HIDE|FREEZE|MAKE MISCHIEF|DON'T GET CAUGHT|ESCAPE BEFORE MORNING|17 DEC"></div></div>
+<div class="marquee"><div class="track" data-words="HIDE|FREEZE|MAKE MISCHIEF|DON'T GET CAUGHT|ESCAPE BEFORE MORNING|OUT NOW"></div></div>
 
 <section id="gameplay">
   <div class="wrap">
@@ -211,8 +212,8 @@ body{background:#100d14}
     <div class="join rv">
       <div class="blob" style="width:220px;height:220px;background:var(--gold);left:-60px;top:-60px"></div>
       <div class="blob" style="width:160px;height:160px;background:var(--pink);right:-40px;bottom:-30px;animation-delay:-2s"></div>
-      <h2>Be there on night one.</h2>
-      <p>Join the Discord for playtests, the island code the moment it's live, and people to hide with.</p>
+      <h2>Find people to hide with.</h2>
+      <p>Search island code 9665-5986-4865 in Fortnite, then come and say hi on Discord.</p>
       <a class="btn" href="https://discord.gg/wHH8Hp2PNF" target="_blank" rel="noopener">Join the Discord</a>
       <div class="socials"><a href="../">More from Norja Games</a><a href="https://www.youtube.com/@NorjaGames" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@norjagames" target="_blank" rel="noopener">TikTok</a></div>
     </div>
@@ -239,6 +240,7 @@ const TOYS = [
 const card = (p,k) => `<div class="flip rv" style="--c:${p.c}"><div class="in">
   <div class="face front" style="--dl:${-k*.7}s"><img src="${p.img}" alt="${p.name}"><h3>${p.name}</h3><small>${p.role}</small></div>
   <div class="face back2"><h3>${p.name}</h3><p>${p.back}</p></div></div></div>`;
+$('#code').addEventListener('click', () => navigator.clipboard.writeText('9665-5986-4865').then(() => toast('Island code copied!'), () => toast('Island code: 9665-5986-4865')));
 $('#kids').innerHTML = KIDS.map(card).join('');
 $('#player').addEventListener('click', e => { const p = e.currentTarget; if (p.querySelector('iframe')) return; p.insertAdjacentHTML('beforeend', `<iframe src="https://www.youtube-nocookie.com/embed/${p.dataset.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="POSERS gameplay trailer"></iframe>`); });
 document.querySelectorAll('.flip').forEach(f => f.addEventListener('click', () => f.classList.toggle('on')));

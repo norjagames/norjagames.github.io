@@ -4,41 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Norja Games · Let's play</title>
-<meta name="description" content="Norja Games is a game studio built by AAA veterans, making original, playful worlds. Latest: POSERS, coming to Fortnite 17 Dec.">
+<meta name="description" content="Norja Games is a game studio built by AAA veterans, making original, playful worlds. Next up: One More Egg!, coming soon to Roblox.">
 <meta property="og:title" content="Norja Games · Let's play">
-<meta property="og:description" content="A game studio built by AAA veterans. Latest: POSERS, coming to Fortnite 17 Dec.">
-<meta property="og:image" content="https://www.norjagames.com/img/og.jpg">
+<meta property="og:description" content="A game studio built by AAA veterans. Next up: One More Egg!, coming soon to Roblox.">
+<meta property="og:image" content="https://www.norjagames.com/img/egg_og.jpg">
 <link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Fredoka:wght@700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Fredoka:wght@700&family=Luckiest+Guy&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
 h1,h2,h3{font-weight:800;letter-spacing:-.035em}
 .game-font{font-family:Fredoka,system-ui,sans-serif!important;letter-spacing:0!important;font-weight:700!important}
+.egg-font{font-family:"Luckiest Guy",Fredoka,system-ui,sans-serif!important;letter-spacing:.01em!important;font-weight:400!important;text-transform:uppercase}
 /* ===== latest-release hero ===== */
 .latest{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;padding:130px 0 90px;isolation:isolate}
-.latest .bg{position:absolute;inset:0;z-index:-2;background:radial-gradient(900px 600px at 75% 40%,#3a2350 0%,transparent 70%),radial-gradient(700px 500px at 10% 90%,#40210f 0%,transparent 70%),#0f0d12}
-.latest video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.latest .veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,10,14,.92) 0%,rgba(12,10,14,.55) 45%,transparent 75%),linear-gradient(transparent 60%,rgba(18,18,18,1))}
-.trio{position:absolute;right:max(16px,4vw);bottom:0;height:min(78vh,720px);display:flex;align-items:flex-end;z-index:-1}
-.trio img{height:100%;width:auto;margin:0 -3vw;filter:drop-shadow(0 30px 30px rgba(0,0,0,.6));animation:bob 3.4s ease-in-out infinite;transform-origin:bottom}
-.trio img:nth-child(1){height:82%;animation-delay:-.6s}
-.trio img:nth-child(2){animation-delay:-1.4s;position:relative;z-index:1}
-.trio img:nth-child(3){height:86%;animation-delay:-2.2s}
-.trio img:hover{animation-play-state:paused;filter:drop-shadow(0 30px 30px rgba(0,0,0,.6)) brightness(1.15)}
+.latest picture{position:absolute;inset:0;z-index:-2}
+.latest picture img{width:100%;height:100%;object-fit:cover;object-position:72% 50%}
+.latest .veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(21,12,69,.94) 0%,rgba(21,12,69,.72) 34%,transparent 58%),linear-gradient(transparent 82%,rgba(18,18,18,1))}
 .latest .wrap{position:relative;z-index:1}
 .latest .shapes{opacity:.6}
 .latest .copy{position:relative;max-width:620px}
-.latest h1{font-size:clamp(76px,13vw,170px);line-height:.85;color:var(--cream)}
-.latest h1 .bouncy span:nth-child(odd){color:var(--tomato)}
-.latest .tag{font:600 clamp(20px,2.4vw,28px) var(--display);margin:18px 0 22px;color:var(--cream)}
+.latest h1{font-size:clamp(68px,10vw,140px);line-height:.92;color:#ffd93b;text-shadow:0 6px 0 #24103f}
+.latest h1 .bouncy{display:block;white-space:nowrap}
+.latest h1 .bouncy:last-child{color:#fff}
+.latest .tag{font:600 clamp(20px,2.4vw,28px) var(--display);margin:18px 0 22px;color:var(--cream);max-width:15em}
+@media(min-width:861px){.latest .tag{max-width:min(400px,28vw)}}
 .latest .when{color:var(--mute);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
 .latest .when b{color:var(--gold)}
 .latest .cta{margin-top:26px}
-.series{display:inline-block;margin-top:18px;color:var(--mute);font-weight:700;font-size:15px;border-bottom:2px solid transparent;transition:.2s}
-.series:hover{color:var(--gold);border-color:var(--gold)}
-@media(max-width:860px){.trio{opacity:.35;right:-60px}.latest .veil{background:linear-gradient(transparent 0%,rgba(12,10,14,.75) 40%,rgba(18,18,18,1))}}
+@media(max-width:860px){.latest{padding-bottom:70px}.latest .kicker{display:none}.latest picture{height:min(66%,150vw)}.latest picture img{object-position:50% 0}.latest h1 .bouncy{display:inline-block;margin-right:.22em}.latest h1 .bouncy:last-child{display:block}.latest .veil{background:linear-gradient(transparent 30%,rgba(21,12,69,.85) 56%,rgba(18,18,18,1) 66%)}}
 
 /* ===== games ===== */
 .lp{font-size:clamp(64px,12vw,160px);line-height:.85}
@@ -106,28 +101,23 @@ footer .mail:hover{color:var(--gold)}
 
 <!-- ===== LATEST RELEASE (swap this block when the next big thing ships) ===== -->
 <header class="latest" id="top">
-  <div class="bg"></div>
-  <div class="shapes" data-n="10"></div>
-  <!-- trailer goes here: set TRAILER below to a video file and it plays behind the hero -->
-  <div class="trio" id="trio"><img src="img/rivet.webp" alt="Rivet"><img src="img/jangles.webp" alt="Jangles"><img src="img/noelle.webp" alt="Noelle"></div>
+  <picture><source media="(max-width:860px)" srcset="img/egg_tall.webp"><img src="img/egg_hero.webp" alt="A player with a tall tower of eggs on their head runs from a roaring purple monster"></picture>
   <div class="veil"></div>
   <div class="wrap">
     <div class="copy">
-      <a class="kicker" href="posers/"><b>LATEST</b> Our newest game →</a>
-      <h1 class="game-font"><span data-t="POSERS"></span></h1>
-      <p class="tag">Hide as a toy. Make mischief. Don't get caught.</p>
-      <div class="when">A Christmas Eve hide-and-seek in Fortnite · opens <b>Thu 17 Dec</b></div>
-      <div class="countdown" data-live="1"></div>
+      <a class="kicker" href="one-more-egg/"><b>NEXT UP</b> Our next game →</a>
+      <h1 class="egg-font" aria-label="One More Egg!"><span data-t="ONE"></span><span data-t="MORE"></span><span data-t="EGG!"></span></h1>
+      <p class="tag">Steal eggs from sleeping giants. Stack them on your head. Run.</p>
+      <div class="when"><b>Coming soon</b> to Roblox</div>
       <div class="cta">
-        <a class="btn red" href="posers/">Explore POSERS →</a>
-        <a class="btn ghost" id="trailerBtn" href="#" aria-disabled="true">▶ Trailer soon</a>
+        <a class="btn" href="one-more-egg/">See the game →</a>
+        <a class="btn ghost" href="posers/">Play POSERS now</a>
       </div>
-      <a class="series" href="https://youtu.be/r9KKNi5FXzs" target="_blank" rel="noopener">🎮 Watch 35 seconds of gameplay on YouTube ↗</a>
     </div>
   </div>
 </header>
 
-<div class="marquee"><div class="track" data-words="LET'S PLAY|POSERS|CRITTER WILD|WORDFORGED|NEW WORLDS|MADE BY NORJA"></div></div>
+<div class="marquee"><div class="track" data-words="LET'S PLAY|ONE MORE EGG!|POSERS|CRITTER WILD|WORDFORGED|NEW WORLDS|MADE BY NORJA"></div></div>
 <div class="marquee b"><div class="track" data-words="AAA VETERANS|INDIE ENERGY|PLAY TOGETHER|MORE COMING|LET'S PLAY"></div></div>
 
 <section id="games">
@@ -178,19 +168,19 @@ footer .mail:hover{color:var(--gold)}
 
 <footer><div class="wrap">
   <div class="row"><a class="logo" href="#top"><img src="img/icon.png" alt="">Norja Games</a><span>Let's play. · Vancouver, BC, Canada</span><span><a class="mail" data-u="hello" data-d="norjagames.com" href="#">Contact</a> · © 2026 Norja Games</span></div>
-  <div class="tm">Fortnite is a trademark of Epic Games, Inc. Norja Games is an independent studio, not affiliated with or endorsed by Epic Games. Studio and game names belong to their owners and are listed only to describe our team's past work.</div>
+  <div class="tm">Fortnite is a trademark of Epic Games, Inc. Roblox is a trademark of Roblox Corporation. Norja Games is an independent studio, not affiliated with or endorsed by either company. Studio and game names belong to their owners and are listed only to describe our team's past work.</div>
 </div></footer>
 
 <script src="site.js"></script>
 <script>
 /* ===== EDIT HERE ===== */
-const TRAILER = "video/posers_trailer_bg.mp4";   // muted loop behind the hero
-const TRAILER_URL = "https://youtu.be/r9KKNi5FXzs";   // e.g. "video/posers-trailer.mp4" — when set, it plays behind the hero and the Trailer button opens it
-
 const GAMES = [   // add a game = add one object. Order = order on the page.
-  { name:"POSERS", status:"Fortnite · 17 Dec", color:"#ff5a4e", bg:"linear-gradient(160deg,#3a2350,#1c1428)", isNew:true, font:"game-font",
-    blurb:"A Christmas Eve hide-and-seek. Shrink to toy size, make mischief, and freeze when the kids look.",
-    cover:"img/posers_keyart.webp", link:"posers/", linkText:"Explore POSERS" },
+  { name:"One More Egg!", status:"Coming soon · Roblox", color:"#ffd93b", isNew:true, font:"egg-font",
+    blurb:"Steal eggs from sleeping giant monsters, stack them on your head and run home before your tower falls.",
+    cover:"img/egg_tall.webp", link:"one-more-egg/", linkText:"See the game" },
+  { name:"POSERS", status:"Out now · Fortnite", color:"#ff5a4e", bg:"linear-gradient(160deg,#3a2350,#1c1428)", font:"game-font",
+    blurb:"A Christmas Eve hide-and-seek. Shrink to toy size, make mischief, and freeze when the kids look. Island code 9665-5986-4865.",
+    cover:"img/posers_keyart.webp", link:"posers/", linkText:"Play POSERS" },
   { name:"Critter Wild", status:"In development · Fortnite", color:"#47d7a0", cover:"img/critterwild.webp",
     blurb:"Roam the wilds, battle critters, capture them and raise your own crew back at the stables.", soon:true, linkText:"Follow development" },
   { name:"Wordforged", status:"Epic AI MegaJam 2026", color:"#f2b33d", cover:"img/wordforged_v2.webp",
@@ -213,12 +203,6 @@ const CREDITS = ["Company of Heroes","Company of Heroes Online","Company of Hero
 
 /* ===== render ===== */
 document.querySelectorAll('a.mail').forEach(a => { const e = a.dataset.u + '@' + a.dataset.d; a.href = 'mailto:' + e; if (a.textContent !== e) a.textContent = e; });
-if (TRAILER) {
-  const v = document.createElement('video'); Object.assign(v,{src:TRAILER,poster:'img/posers_keyart.webp',autoplay:true,muted:true,loop:true,playsInline:true});
-  $('.latest .bg').after(v); $('#trio').remove();
-  const b = $('#trailerBtn'); b.textContent = '▶ Watch trailer'; b.removeAttribute('aria-disabled'); b.href = TRAILER_URL; b.target = '_blank'; b.rel = 'noopener';
-} else $('#trailerBtn').addEventListener('click', e => { e.preventDefault(); toast('Trailer drops soon. Stay tuned! 🎬'); });
-
 const grid = $('#grid');
 GAMES.forEach(g => {
   const a = document.createElement('a'); a.className = 'card tilt rv' + (g.mystery ? ' mystery' : '');
