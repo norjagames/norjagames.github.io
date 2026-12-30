@@ -177,7 +177,7 @@ footer .mail:hover{color:var(--gold)}
 const GAMES = [   // add a game = add one object. Order = order on the page.
   { name:"One More Egg!", status:"Out now · Roblox", color:"#ffd93b", isNew:true, font:"egg-font",
     blurb:"One More Egg! by Norja Games. Steal eggs from sleeping giant monsters, stack them on your head and run home before your tower falls.",
-    cover:"img/egg_tall.webp", link:"one-more-egg/", linkText:"See the game" },
+    cover:"img/egg_tall.webp", video:"video/egg_card.mp4", link:"one-more-egg/", linkText:"See the game" },
   { name:"POSERS", status:"Out now · Fortnite", color:"#ff5a4e", bg:"linear-gradient(160deg,#3a2350,#1c1428)", font:"game-font",
     blurb:"A Christmas Eve hide-and-seek. Shrink to toy size, make mischief, and freeze when the kids look. Island code 9665-5986-4865.",
     cover:"img/posers_keyart.webp", link:"posers/", linkText:"Play POSERS" },
@@ -210,6 +210,7 @@ GAMES.forEach(g => {
   if (g.link) { a.href = g.link; if (g.link.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; } }
   else { a.href = '#community'; a.addEventListener('click', () => toast(`${g.name}: page coming soon. Follow along on Discord!`)); }
   a.innerHTML = (g.mystery ? `<div class="q">?</div>` :
+      g.video ? `<video class="cover" src="${g.video}" poster="${g.cover}" muted loop playsinline preload="none" aria-hidden="true"></video><div class="shade"></div>` :
       g.cover ? `<img class="cover" src="${g.cover}" alt=""><div class="shade"></div>` :
       `<div class="art">${g.art.map(s => `<img src="${s}" alt="">`).join('')}</div><div class="shade"></div>`) +
     (g.isNew ? `<span class="new">NEW!</span>` : '') +
@@ -220,6 +221,9 @@ GAMES.forEach(g => {
 $('#stats').innerHTML = STATS.map(s => `<div class="stat"><b data-n="${s.n ?? ''}" data-s="${s.suffix}">${s.n == null ? '?' : 0}</b><span>${s.label}</span></div>`).join('');
 $('#wall').innerHTML = STUDIOS.map(s => `<div class="studio" style="--c:${s.c}"><h3>${s.name}</h3>${s.note ? `<p>${s.note}</p>` : ""}</div>`).join('');
 $('#credits').innerHTML = CREDITS.map(c => `<span>${c}</span>`).join('');
+// card videos play only while on screen
+if (!reduce) { const vio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), {threshold:.25});
+  document.querySelectorAll('video.cover').forEach(v => vio.observe(v)); }
 // count-up when visible
 new IntersectionObserver((es, o) => es.forEach(e => { if (!e.isIntersecting) return; o.disconnect();
   document.querySelectorAll('#stats b[data-n]').forEach(b => { const n = +b.dataset.n; if (!b.dataset.n) return; const t0 = performance.now();

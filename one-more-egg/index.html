@@ -44,6 +44,10 @@ h2{font-size:clamp(38px,5.6vw,72px)}
 .art img{width:100%;height:auto;border-radius:var(--r)}
 .art figcaption{font:600 17px var(--display);color:#cfc8ea;margin-top:10px}
 @media(max-width:640px){.art{grid-template-columns:1fr}}
+.art.shots{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.art.shots{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.art.shots{grid-template-columns:1fr}}
+.trailer{width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--r);margin-top:40px;background:#000}
 .dare{text-align:center;padding:40px 0 110px}
 .dare p{font:600 clamp(20px,2.4vw,28px) var(--display);margin:16px 0 30px;color:#cfc8ea}
 .dare .cta{justify-content:center}
@@ -53,7 +57,7 @@ h2{font-size:clamp(38px,5.6vw,72px)}
 
 <nav><div class="bar">
   <a class="logo" href="../"><img src="../img/icon.png" alt="">Norja Games</a>
-  <div class="links"><a href="#how">How to play</a><a href="#look">Look inside</a><a href="../#games">All games</a></div>
+  <div class="links"><a href="#how">How to play</a><a href="#watch">Watch</a><a href="#shots">Screenshots</a><a href="../#games">All games</a></div>
   <a class="btn sm" href="https://www.roblox.com/games/137453294744700" target="_blank" rel="noopener">Play now</a>
 </div></nav>
 
@@ -70,7 +74,14 @@ h2{font-size:clamp(38px,5.6vw,72px)}
 
 <div class="marquee"><div class="track" data-words="STEAL|STACK|RUN|HATCH|ONE MORE EGG!"></div></div>
 
-<section id="how">
+<section id="watch">
+  <div class="wrap">
+    <div class="rv"><div class="eyebrow">Watch</div><h2>See it in action</h2></div>
+    <video class="trailer rv" controls playsinline preload="none" poster="../img/egg_shot1.webp" width="1280" height="720" src="../video/egg_trailer.mp4" aria-label="One More Egg! gameplay video, 30 seconds"></video>
+  </div>
+</section>
+
+<section id="how" style="padding-top:20px">
   <div class="wrap">
     <div class="rv"><div class="eyebrow">How to play</div><h2>Grab one egg. Or twelve.</h2>
       <p class="lede">The taller your tower, the more it wobbles.</p></div>
@@ -91,6 +102,23 @@ h2{font-size:clamp(38px,5.6vw,72px)}
       <figure class="rv"><img src="../img/egg_jump.webp" width="1200" height="675" loading="lazy" alt="A player with a tower of eggs jumps over fire in front of a red dragon"><figcaption>Every boss has its own trick</figcaption></figure>
       <figure class="rv"><img src="../img/egg_pet.webp" width="1200" height="675" loading="lazy" alt="A purple egg hatches into a giant star dragon"><figcaption>Small egg, very big pet</figcaption></figure>
       <figure class="rv"><img src="../img/egg_yoink.webp" width="1200" height="675" loading="lazy" alt="A player runs off with another player's egg"><figcaption>Swap with friends. Or don't ask.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="shots" style="padding-top:20px;scroll-margin-top:80px">
+  <div class="wrap">
+    <div class="rv"><div class="eyebrow">In the game</div><h2>Straight from the game</h2></div>
+    <div class="art shots">
+      <figure class="rv"><img src="../img/egg_shot1.webp" width="1280" height="720" loading="lazy" alt="The player reaches for an egg while the purple monster opens his eyes"><figcaption>One more. Oh no.</figcaption></figure>
+      <figure class="rv"><img src="../img/egg_shot2.webp" width="1280" height="720" loading="lazy" alt="A furious purple monster chases a player whose tower of eggs glows red"><figcaption>Run!</figcaption></figure>
+      <figure class="rv"><img src="../img/egg_shot3.webp" width="1280" height="720" loading="lazy" alt="A fully grown lava dragon towers over the player at their base"><figcaption>It was a small egg once</figcaption></figure>
+      <figure class="rv"><img src="../img/egg_shot4.webp" width="1280" height="720" loading="lazy" alt="A big-eyed frog monster leans over a player in the swamp"><figcaption>The Swamp</figcaption></figure>
+      <figure class="rv"><img src="../img/egg_shot5.webp" width="1280" height="720" loading="lazy" alt="A crab captain with a moustache sleeps on his ship next to a tower of eggs"><figcaption>The captain is napping</figcaption></figure>
+      <figure class="rv"><img src="../img/egg_shot6.webp" width="1280" height="720" loading="lazy" alt="A blue monster in a nightcap sleeps among pillows under a moon"><figcaption>Dreamland</figcaption></figure>
+      <figure class="rv"><img src="../img/egg_shot7.webp" width="1280" height="720" loading="lazy" alt="A red dragon dozes on its nest as a player rides past on a goose"><figcaption>Yes, you can ride the goose</figcaption></figure>
+      <figure class="rv"><img src="../img/egg_shot8.webp" width="1280" height="720" loading="lazy" alt="A smiling purple octopus under the sea watches a player on a unicorn mount"><figcaption>Eight arms. All friendly?</figcaption></figure>
+      <figure class="rv"><img src="../img/egg_shot9.webp" width="1280" height="720" loading="lazy" alt="A pink candy monster laughs behind a player riding a dragon"><figcaption>Candy Land</figcaption></figure>
     </div>
   </div>
 </section>
