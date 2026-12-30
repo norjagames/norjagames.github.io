@@ -38,7 +38,7 @@ h1,h2,h3{font-weight:800;letter-spacing:-.035em}
 /* ===== games ===== */
 .lp{font-size:clamp(64px,12vw,160px);line-height:.85}
 .lp .w2{color:var(--gold)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px;margin-top:52px;perspective:1100px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:22px;margin-top:52px;perspective:1100px}
 .card{position:relative;border-radius:var(--r);overflow:hidden;background:var(--bg,var(--ink2));min-height:460px;padding:26px;display:flex;flex-direction:column;justify-content:flex-end;transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s;box-shadow:0 0 0 1px var(--ink3);cursor:pointer}
 .card:hover{box-shadow:0 30px 60px -20px rgba(0,0,0,.7),0 0 0 2px var(--c,var(--gold))}
 .card .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -58,7 +58,7 @@ h1,h2,h3{font-weight:800;letter-spacing:-.035em}
 .card:hover .go i{transform:translateX(6px)}
 .card .new{position:absolute;top:18px;right:18px;transform:translateZ(60px) rotate(8deg);background:var(--tomato);color:#fff;font:700 14px var(--display);padding:8px 14px;border-radius:999px;animation:pulse 1.6s infinite}
 .mystery{background:repeating-linear-gradient(-45deg,#1a1a1a 0 22px,#1f1f1f 22px 44px)}
-.mystery .q{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:140px;font:700 180px var(--display);color:#3a3a3a;animation:float 3.2s ease-in-out infinite;transform:translateZ(30px);transition:color .3s}
+.mystery .q{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:215px;font:700 150px var(--display);color:#cdbfff;text-shadow:0 0 40px #8b6cff;animation:float 3.2s ease-in-out infinite;transform:translateZ(30px);transition:color .3s}
 .mystery:hover .q{color:var(--c)}
 
 .contact{position:relative;margin-top:26px;font-weight:700;color:#0f2a40}
@@ -183,8 +183,9 @@ const GAMES = [   // add a game = add one object. Order = order on the page.
     cover:"img/posers_keyart.webp", link:"posers/", linkText:"Play POSERS" },
   { name:"Wordforged", status:"Epic AI MegaJam 2026", color:"#f2b33d", cover:"img/wordforged_v2.webp",
     blurb:"A survivors game where you have no weapon. Talk the game master into one, out loud. Built in 4 days.", soon:true, linkText:"Follow development" },
-  { mystery:true, name:"Next game", status:"In the workshop", color:"#8b6cff",
-    blurb:"Something new is on the workbench. Join the Discord to see it first.", link:"https://discord.gg/wHH8Hp2PNF", linkText:"Get a sneak peek" },
+  { mystery:true, name:"Coming soon", status:"In development · Roblox", color:"#8b6cff",
+    cover:"img/mystery.webp",
+    blurb:"Something big is moving in the fog. Join the Discord to hear first.", link:"https://discord.gg/wHH8Hp2PNF", linkText:"Join the Discord" },
 ];
 
 const STATS = [   // fill in the real numbers; "?" shows until then
@@ -207,7 +208,7 @@ GAMES.forEach(g => {
   a.style.setProperty('--c', g.color); if (g.bg) a.style.setProperty('--bg', g.bg);
   if (g.link) { a.href = g.link; if (g.link.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; } }
   else { a.href = '#community'; a.addEventListener('click', () => toast(`${g.name}: page coming soon. Follow along on Discord!`)); }
-  a.innerHTML = (g.mystery ? `<div class="q">?</div>` :
+  a.innerHTML = (g.mystery ? `<img class="cover" src="${g.cover}" alt="A dark shape in the fog"><div class="shade"></div><div class="q">?</div>` :
       g.video ? `<video class="cover" src="${g.video}" poster="${g.cover}" muted loop playsinline preload="none" aria-hidden="true"></video><div class="shade"></div>` :
       g.cover ? `<img class="cover" src="${g.cover}" alt=""><div class="shade"></div>` :
       `<div class="art">${g.art.map(s => `<img src="${s}" alt="">`).join('')}</div><div class="shade"></div>`) +
